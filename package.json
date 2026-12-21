@@ -1,0 +1,42 @@
+{
+  "name": "token-drift",
+  "version": "0.1.0",
+  "description": "Finds colours, spacing, corner radius and fonts in iOS and Android code that don't match your Figma design tokens",
+  "type": "module",
+  "bin": {
+    "token-drift": "bin/token-drift.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "test": "node --test",
+    "screenshot": "node docs/make-screenshot.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m7amdelbana/token-drift.git"
+  },
+  "keywords": [
+    "design-tokens",
+    "figma",
+    "figma-variables",
+    "dtcg",
+    "tokens-studio",
+    "design-system",
+    "ios",
+    "android",
+    "swiftui",
+    "jetpack-compose",
+    "uikit",
+    "lint",
+    "cli",
+    "github-action"
+  ],
+  "author": "Mohamed Elbana",
+  "license": "MIT"
+}

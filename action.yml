@@ -1,0 +1,47 @@
+name: Token Drift
+description: Find colours, spacing, corner radius and fonts in iOS and Android code that don't match your Figma design tokens
+author: Mohamed Elbana
+branding:
+  icon: droplet
+  color: purple
+inputs:
+  paths:
+    description: App folders to check, one per line
+    default: .
+  tokens:
+    description: Token files or folders, one per line (default: token files found in the folders)
+    default: ""
+  only:
+    description: Run only these checks, separated by commas
+    default: ""
+  fail-on:
+    description: error, warning or never
+    default: error
+  config:
+    description: Config file
+    default: ""
+  baseline:
+    description: Hide the problems recorded in this file
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_TOKENS: ${{ inputs.tokens }}
+        INPUT_ONLY: ${{ inputs.only }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+      run: |
+        trim() { local text="$1"; text="${text#"${text%%[![:space:]]*}"}"; printf '%s' "${text%"${text##*[![:space:]]}"}"; }
+        arguments=(--format github --fail-on "$INPUT_FAIL_ON")
+        while IFS= read -r line; do line="$(trim "$line")"; if [ -n "$line" ]; then arguments+=(--tokens "$line"); fi; done <<< "$INPUT_TOKENS"
+        if [ -n "$INPUT_ONLY" ]; then arguments+=(--only "$INPUT_ONLY"); fi
+        if [ -n "$INPUT_CONFIG" ]; then arguments+=(--config "$INPUT_CONFIG"); fi
+        if [ -n "$INPUT_BASELINE" ]; then arguments+=(--baseline "$INPUT_BASELINE"); fi
+        folders=()
+        while IFS= read -r line; do line="$(trim "$line")"; if [ -n "$line" ]; then folders+=("$line"); fi; done <<< "$INPUT_PATHS"
+        if [ "${#folders[@]}" -eq 0 ]; then folders=(.); fi
+        node "$GITHUB_ACTION_PATH/bin/token-drift.js" "${arguments[@]}" -- "${folders[@]}"
