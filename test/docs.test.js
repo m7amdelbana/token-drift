@@ -25,6 +25,12 @@ test("command options and action inputs match", () => {
   assert.deepEqual(names(section("## Check pull requests"), /^\| `([a-z-]+)` \|/gm), inputs);
 });
 
+test("the action's descriptions are plain values that YAML reads as text", () => {
+  for (const [line, value] of read("action.yml").split("runs:")[0].matchAll(/^ *[\w-]+: (.+)$/gm)) {
+    if (!/^["'|>]/.test(value)) assert.doesNotMatch(value, /: | #/, line);
+  }
+});
+
 test("the configuration example is valid and every option is described", () => {
   const text = section("## Configuration");
   const example = JSON.parse(text.split("```json\n")[1].split("```")[0]);

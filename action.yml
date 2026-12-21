@@ -9,7 +9,7 @@ inputs:
     description: App folders to check, one per line
     default: .
   tokens:
-    description: Token files or folders, one per line (default: token files found in the folders)
+    description: Token files or folders, one per line. The default is the token files found in the folders
     default: ""
   only:
     description: Run only these checks, separated by commas
